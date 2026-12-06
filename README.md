@@ -54,7 +54,7 @@ Only the parent README and Phase 1 notes currently exist. Future filenames are a
 
 ## Learning roadmap
 
-### Phase 1 — Fundamentals (completed)
+### Phase 1 — Fundamentals
 
 [Read complete Phase 1 notes](01-ansible-fundamentals.md)
 
@@ -113,7 +113,7 @@ Outcome: deploy and update web server configuration with minimal unnecessary res
 
 Outcome: build modular, reusable automation for teams and environments.
 
-### Phase 6 — Advanced and Production Ansible
+### Phase 6 — Advanced and Production Ansible (Some of them)
 
 * Ansible Vault, secret handling and no\_log
 * Dynamic inventory and cloud inventory plugins
