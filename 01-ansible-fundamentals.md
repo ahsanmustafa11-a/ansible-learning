@@ -29,42 +29,23 @@
 
 Ansible is an automation tool for configuration management, application deployment, infrastructure orchestration and repeatable operational tasks. Ansible Core provides the execution engine and built-in modules; the broader Ansible community package includes additional collections.
 
-
-
-\## Ansible Terminology
-
-
+## Ansible Terminology
 
 | Term | Definition |
-
 | --- | --- |
-
-| Control Node | A machine where Ansible is installed and from which automation commands and playbooks are executed. Linux and macOS are supported. Windows cannot natively act as a control node but can run Ansible through WSL. |
-
-| Managed Node | A target device or server that Ansible manages, configures, and automates, such as Linux servers, Windows servers, network devices, and cloud instances. Managed nodes do not require a dedicated Ansible agent. |
-
-| Inventory | A static file (INI or YAML) or dynamic inventory source that lists managed nodes, organizes them into logical groups, and defines host-specific or group-specific connection variables. |
-
-| Module | A reusable unit of automation that performs a specific action, such as installing packages, copying files, creating users, or managing services. Modules typically execute on managed nodes. |
-
+| Control Node | A machine where Ansible is installed and from which automation commands and playbooks are executed. Windows cannot natively act as a control node but can run Ansible through WSL. |
+| Managed Node | A target server or device that Ansible manages, configures, and automates. Managed nodes do not require a dedicated Ansible agent. |
+| Inventory | A static file (INI or YAML) or dynamic inventory source that lists managed nodes, organizes them into groups, and defines connection variables. |
+| Module | A reusable unit of automation that performs a specific action, such as installing packages, copying files, or managing services. |
 | Task | A single invocation of a module or action with specific arguments, representing one step in an automation workflow. |
-
-| Play | A mapping that connects selected managed nodes from the inventory to a defined set of tasks, variables, roles, and execution settings. |
-
-| Playbook | A YAML file containing one or more plays that defines the desired configuration, application deployment, or orchestration workflow. |
-
-| Plugin | A component that extends Ansible's core functionality, such as handling connections (SSH/WinRM), transforming data (filters), processing inventory, or formatting execution output (callbacks). |
-
-| Role | A standardized directory structure used to organize, package, and reuse related automation content, including tasks, variables, defaults, files, templates, handlers, and dependencies across multiple playbooks. |
-
-| Collection | A standardized distribution format for packaging and sharing Ansible content, including modules, plugins, roles, and playbooks, commonly distributed through Ansible Galaxy. |
-
-| Facts | System information collected from managed nodes, such as IP addresses, operating system family, CPU, disk space, memory, hostname, and environment variables. Facts are normally gathered automatically at the beginning of a play using the `setup` module. |
-
-| Handlers | Special tasks that are normally triggered through the `notify` keyword when another task reports a change. They are commonly used to restart or reload services only when configuration changes occur. |
-
-| Idempotency | The property of an automation operation that ensures repeated executions maintain the same desired system state without making unnecessary changes. Ansible makes changes only when required, provided the module or task supports idempotency. |
-
+| Play | A mapping between selected managed nodes and a defined set of tasks to execute on them. |
+| Playbook | A YAML file containing one or more plays that defines the desired configuration, deployment, or orchestration workflow. |
+| Plugin | A component that extends Ansible's functionality, such as handling connections, transforming data, processing inventory, or formatting output. |
+| Role | A standardized directory structure used to organize and reuse related automation content, including tasks, variables, files, templates, and handlers. |
+| Collection | A standardized distribution format for packaging and sharing Ansible modules, plugins, roles, and playbooks, commonly distributed through Ansible Galaxy. |
+| Facts | System information collected from managed nodes, such as IP addresses, operating systems, CPU, disk space, memory, and hostname. |
+| Handlers | Special tasks triggered through notifications when another task reports a change, commonly used to restart or reload services after configuration changes. |
+| Idempotency | The property ensuring that repeated executions maintain the same desired system state without making unnecessary changes. |
 
 
 Ansible is agentless for normal Linux SSH management: no permanent Ansible agent is required. Most Linux modules require Python on the target; `raw` and `script` can operate without remote Python. SSH authentication and appropriate permissions are still required.
