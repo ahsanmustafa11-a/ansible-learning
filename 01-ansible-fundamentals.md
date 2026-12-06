@@ -109,8 +109,8 @@ ansible-playbook --version
 ansible-galaxy --version
 python3 --version
 ssh -V
-mkdir -p \~/01-ansible-basic-task/{roles,artifacts}
-cd \~/01-ansible-basic-task
+mkdir -p ~/01-ansible-basic-task/{roles,artifacts}
+cd ~/01-ansible-basic-task
 ```
 
 On Ubuntu/Kali targets, using an existing administrator account:
@@ -178,14 +178,14 @@ Expected: first returns root with the inventory below; second returns ansible. D
 `ansible.cfg`:
 
 ```ini
-\[defaults]
+[defaults]
 inventory = ./inventory.ini
-roles\_path = ./roles
-interpreter\_python = auto\_silent
+roles_path = ./roles
+interpreter_python = auto_silent
 timeout = 30
 forks = 10
 
-\[privilege\_escalation]
+[privilege_escalation]
 become = False
 ```
 
@@ -205,36 +205,36 @@ Static inventory is maintained manually; dynamic inventory obtains hosts from ex
 Original verified inventory:
 
 ```ini
-\[servers]
-kali ansible\_host=192.168.10.20
-ubuntu ansible\_host=192.168.10.7
+[servers]
+kali ansible_host=192.168.10.20
+ubuntu ansible_host=192.168.10.7
 
-\[servers:vars]
-ansible\_user=ansible
-ansible\_ssh\_private\_key\_file=/root/.ssh/id\_ed25519
-ansible\_become=yes
-ansible\_become\_method=sudo
+[servers:vars]
+ansible_user=ansible
+ansible_ssh_private_key_file=/root/.ssh/id_ed25519
+ansible_become=yes
+ansible_become_method=sudo
 ```
 
 Expanded inventory with parent/child groups (uncomment CentOS only after setup):
 
 ```ini
-\[debian\_servers]
-kali ansible\_host=192.168.10.20
-ubuntu ansible\_host=192.168.10.7
+[debian_servers]
+kali ansible_host=192.168.10.20
+ubuntu ansible_host=192.168.10.7
 
-\[redhat\_servers]
-# centos ansible\_host=192.168.10.30
+[redhat_servers]
+# centos ansible_host=192.168.10.30
 
-\[servers:children]
-debian\_servers
-redhat\_servers
+[servers:children]
+debian_servers
+redhat_servers
 
-\[servers:vars]
-ansible\_user=ansible
-ansible\_ssh\_private\_key\_file=/root/.ssh/id\_ed25519
-ansible\_become=yes
-ansible\_become\_method=sudo
+[servers:vars]
+ansible_user=ansible
+ansible_ssh_private_key_file=/root/.ssh/id_ed25519
+ansible_become=yes
+ansible_become_method=sudo
 ```
 
 Equivalent YAML example (`inventory.yml`):
@@ -244,20 +244,20 @@ all:
   children:
     servers:
       vars:
-        ansible\_user: ansible
-        ansible\_ssh\_private\_key\_file: /root/.ssh/id\_ed25519
-        ansible\_become: true
-        ansible\_become\_method: sudo
+        ansible_user: ansible
+        ansible_ssh_private_key_file: /root/.ssh/id_ed25519
+        ansible_become: true
+        ansible_become_method: sudo
       children:
-        debian\_servers:
+        debian_servers:
           hosts:
             kali:
-              ansible\_host: 192.168.10.20
+              ansible_host: 192.168.10.20
             ubuntu:
-              ansible\_host: 192.168.10.7
-        redhat\_servers:
+              ansible_host: 192.168.10.7
+        redhat_servers:
           hosts: {}
-          # Replace hosts: {} with a mapping for centos when ready.
+          # Replace hosts: {} with a mapping for centos when ready..
 ```
 
 Host aliases are inventory names, not necessarily DNS names. `all` includes every host; `ungrouped` includes hosts without explicit groups. Child groups inherit parent variables. Host variables can override group variables.
@@ -268,7 +268,7 @@ ansible-inventory -i inventory.ini --list
 ansible-inventory -i inventory.ini --host ubuntu
 ansible all --list-hosts -i inventory.ini
 ansible all -m ping -i inventory.ini
-ansible debian\_servers -m ping -i inventory.ini
+ansible debian_servers -m ping -i inventory.ini
 ansible centos -m ping -i inventory.ini # after adding CentOS
 ```
 
@@ -321,10 +321,10 @@ ansible all -m command -a 'whoami' -i inventory.ini
 ansible all -m command -a 'id' -i inventory.ini
 ansible all -m command -a 'uname -r' -i inventory.ini
 ansible all -m shell -a 'grep -i "^name=" /etc/os-release' -i inventory.ini
-ansible all -m shell -a 'cat /etc/os-release | grep -iE "^(NAME|ID\_LIKE)="' -i inventory.ini
-ansible all -m shell -a 'lscpu | grep -E "Model name|CPU\\(s\\)"' -i inventory.ini
+ansible all -m shell -a 'cat /etc/os-release | grep -iE "^(NAME|ID_LIKE)="' -i inventory.ini
+ansible all -m shell -a 'lscpu | grep -E "Model name|CPU\(s\)"' -i inventory.ini
 ansible all -m raw -a 'python3 --version' -i inventory.ini
-printf '#!/bin/sh\\nhostname\\nuptime\\n' > health.sh
+printf '#!/bin/sh\nhostname\nuptime\n' > health.sh
 ansible all -m script -a './health.sh' -i inventory.ini
 ```
 
@@ -340,11 +340,11 @@ Use single quotes around shell arguments containing double-quoted regular expres
 
 ```bash
 # Original Ubuntu/Kali inventory only:
-ansible all -m apt -a 'name=curl state=present update\_cache=yes' -i inventory.ini
+ansible all -m apt -a 'name=curl state=present update_cache=yes' -i inventory.ini
 # Expanded inventory:
-ansible debian\_servers -m apt -a 'name=curl state=present update\_cache=yes' -i inventory.ini
-ansible debian\_servers -m apt -a 'update\_cache=yes cache\_valid\_time=3600' -i inventory.ini
-ansible redhat\_servers -m dnf -a 'name=curl state=present update\_cache=yes' -i inventory.ini
+ansible debian_servers -m apt -a 'name=curl state=present update_cache=yes' -i inventory.ini
+ansible debian_servers -m apt -a 'update_cache=yes cache_valid_time=3600' -i inventory.ini
+ansible redhat_servers -m dnf -a 'name=curl state=present update_cache=yes' -i inventory.ini
 ansible all -m package -a 'name=tree state=present' -i inventory.ini
 ansible all -m command -a 'which tree' -i inventory.ini
 ansible all -m command -a 'which curl' -i inventory.ini
@@ -373,7 +373,7 @@ ansible all -m package -a 'name=nginx state=present' -i inventory.ini
 ansible all -m service -a 'name=nginx state=started enabled=yes' -i inventory.ini
 ansible all -m command -a 'systemctl is-active nginx' -i inventory.ini
 ansible all -m command -a 'systemctl is-enabled nginx' -i inventory.ini
-ansible all -m systemd\_service -a 'name=nginx state=started enabled=true' -i inventory.ini
+ansible all -m systemd_service -a 'name=nginx state=started enabled=true' -i inventory.ini
 ```
 
 |Parameter|Purpose|
